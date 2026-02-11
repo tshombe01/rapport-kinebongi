@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rapport de Prospection Foncière - KINEBONGI</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/glightbox/dist/css/glightbox.min.css" />
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --secondary: #047857;
+            --accent: #f59e0b;
+            --dark: #1e293b;
+            --light: #f8fafc;
+            --gray: #64748b;
+            --success: #10b981;
+            --warning: #fbbf24;
+            --danger: #ef4444;
+            --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Roboto', sans-serif;
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* ========== HEADER ========== */
+        header {
+            background: linear-gradient(120deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 2rem 0;            text-align: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            font-family: 'Poppins', sans-serif;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .logo span {
+            color: var(--accent);
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 1.5rem;
+        }
+
+        /* ========== MAIN CONTENT ========== */
+        main {
+            padding: 3rem 0;
+        }
+
+        .report-section {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+            transition: var(--transition);
+        }
+
+        .report-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+        .section-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title i {
+            color: var(--secondary);
+        }
+
+        .section-subtitle {
+            font-size: 1.3rem;
+            font-weight: 500;
+            margin-bottom: 20px;
+            color: var(--dark);
+        }
+
+        .report-content {
+            font-size: 1.05rem;
+            color: var(--gray);
+            line-height: 1.8;
+        }
+
+        .report-content p {
+            margin-bottom: 15px;
+        }
+
+        .report-content h3 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            color: var(--primary-dark);
+        }
+
+        .report-content ul {
+            padding-left: 20px;
+            margin: 15px 0;
+        }
+
+        .report-content li {
+            margin-bottom: 10px;
+            position: relative;
+        }
+        .report-content li::before {
+            content: '•';
+            color: var(--accent);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        .highlight {
+            background: linear-gradient(135deg, rgba(37, 99, 235, 0.05), rgba(4, 120, 87, 0.05));
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 4px solid var(--primary);
+            margin: 20px 0;
+        }
+
+        .highlight-title {
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 25px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #f0f4f8 0%, #e2e8f0 100%);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-value {
+            font-size: 2.2rem;
+            font-weight: 700;
+            font-family: 'Poppins', sans-serif;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .stat-label {
+            font-size: 1rem;
+            color: var(--gray);
+        }
+        .key-fact {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1), rgba(245, 158, 11, 0.2));
+            padding: 20px;
+            border-radius: 12px;
+            border-left: 4px solid var(--accent);
+            margin: 25px 0;
+            border: 1px solid #f1f5f9;
+        }
+
+        .key-fact-title {
+            font-weight: 600;
+            color: var(--accent);
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ========== MAPS & MEDIA ========== */
+        .media-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+
+        .media-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            position: relative;
+            height: 100%;
+        }
+
+        .media-card img, 
+        .media-card video {
+            width: 100%;
+            /* height: 100%; */
+            height: 450px;
+            object-fit: cover;
+            display: block;
+            transition: var(--transition);
+        }
+
+        .media-card:hover img,
+        .media-card:hover video {
+            transform: scale(1.05);
+        }
+
+        .media-card .caption {            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.7);
+            color: white;
+            padding: 10px;
+            font-size: 0.9rem;
+        }
+
+        .map-container {
+            position: relative;
+            border-radius: 12px;
+            overflow: hidden;
+            height: 400px;
+            margin: 30px 0;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ========== YOUTUBE VIDEOS ========== */
+        .video-container {
+            position: relative;
+            width: 100%;
+            padding-bottom: 177.78%; /* 9:16 aspect ratio for YouTube Shorts */
+            height: 0;
+            overflow: hidden;
+        }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* ========== DOCUMENTS ========== */
+        .documents-section {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin: 30px 0;
+        }
+        .document-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .document-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .document-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .document-content {
+            font-size: 1.05rem;
+            color: var(--gray);
+            line-height: 1.7;
+        }
+
+        .document-content p {
+            margin-bottom: 15px;
+        }
+
+        .document-content h4 {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin: 20px 0 10px;
+            color: var(--primary-dark);
+        }
+
+        .document-content ul {
+            padding-left: 20px;
+        }
+
+        .document-content li {
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .document-content li::before {
+            content: '✓';
+            color: var(--success);
+            font-weight: bold;
+            position: absolute;
+            left: -15px;
+        }
+
+        /* ========== CTA & FOOTER ========== */
+        .cta-section {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            color: white;
+            padding: 60px 0;
+            text-align: center;
+            border-radius: 16px;
+            margin: 40px 0;
+        }
+
+        .cta-title {
+            font-family: 'Poppins', sans-serif;
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+
+        .cta-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.95;
+            margin-bottom: 30px;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .btn {
+            display: inline-block;
+            background: white;
+            color: var(--primary);
+            padding: 15px 40px;
+            border-radius: 50px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            text-decoration: none;
+            transition: var(--transition);
+            border: 2px solid white;
+            font-family: 'Poppins', sans-serif;
+            box-shadow: var(--shadow-lg);
+            margin: 0 10px;
+        }
+        .btn:hover {
+            background: transparent;
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: white;
+        }
+
+        .btn-outline:hover {
+            background: white;
+            color: var(--primary);
+        }
+
+        footer {
+            background: var(--dark);
+            color: white;
+            text-align: center;
+            padding: 30px 0;
+            margin-top: 40px;
+        }
+
+        .footer-content {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-family: 'Poppins', sans-serif;
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+        }
+
+        .footer-logo span {
+            color: var(--accent);
+        }
+
+        .copyright {
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* ========== Responsive Design ========== */
+        @media (max-width: 768px) {
+            .section-title {
+                font-size: 1.5rem;
+            }            
+            .stats-grid,
+            .media-section,
+            .documents-section {
+                grid-template-columns: 1fr;
+            }
+            
+            .map-container {
+                height: 300px;
+            }
+            
+            .btn {
+                display: block;
+                width: 80%;
+                margin: 10px auto;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .subtitle {
+                font-size: 1rem;
+            }
+            
+            .section-title {
+                font-size: 1.3rem;
+            }
+            
+            .stat-value {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* ========== Animation ========== */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-out forwards;
+        }
+
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }        .delay-5 { animation-delay: 0.5s; }
+        .delay-6 { animation-delay: 0.6s; }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">KINE <span>BONGI</span></div>
+                <p class="subtitle">Cité Moderne et Inclusive - Rocade Sud-Ouest, Kinshasa</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <div class="container">
+            <!-- Summary Section -->
+            <section class="report-section animate-fadeIn">
+                <h2 class="section-title"><i class="fas fa-landmark"></i> Résumé du Projet</h2>
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-label">Date de la Visite</div>
+                        <div class="stat-value">8 février 2026</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Surface du Site Pilote</div>
+                        <div class="stat-value">4 hectares</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Promoteurs</div>
+                        <div class="stat-value">2</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-label">Prix de l'Hectare</div>
+                        <div class="stat-value">14 000 USD</div>
+                    </div>
+                </div>
+                
+                <div class="key-fact">
+                    <div class="key-fact-title"><i class="fas fa-map-marked-alt"></i> Emplacement Stratégique</div>
+                    <p>Le site est situé le long de la Rocade Sud-Ouest, avec un désenclavement imminent grâce au passage de la Rocade. Cela garantit une plus-value exceptionnelle et un désenclavement total à court terme.</p>
+                </div>
+            </section>
+
+            <!-- Rapport de Prospection -->
+            <section class="report-section animate-fadeIn delay-1">
+                <h2 class="section-title"><i class="fas fa-file-contract"></i> Rapport de Mission de Prospection Foncière</h2>
+                                <div class="report-content">
+                    <h3>1. Introduction</h3>
+                    <p>Dans le cadre du développement du projet KINEBONGI, une mission de terrain a été effectuée pour identifier le site pilote. Cette visite visait à évaluer le potentiel foncier de la zone de la Rocade Sud-Ouest et à engager des négociations directes avec les autorités coutumières.</p>
+                    
+                    <h3>2. Déroulement et Observations Techniques</h3>
+                    <ul>
+                        <li><strong>Accès et Topographie :</strong> Le site a été rallié via la route Bralima (Mitendi). Le terrain visité se présente actuellement sous forme de brousse dense (non déboisée), offrant une surface brute idéale pour un aménagement urbain complet.</li>
+                        <li><strong>Enclavement et Potentiel :</strong> Une reconnaissance a été effectuée vers la Cité 123 et Mbudi. Bien que les voies soient actuellement peu praticables en raison des procédures d'expropriation en cours, le passage imminent de la Rocade à cet endroit garantit une plus-value exceptionnelle et un désenclavement total à court terme.</li>
+                        <li><strong>Opportunités :</strong> En marge de la visite, d'autres offres foncières ont été soumises par les habitants, constituant une réserve intéressante pour les phases futures du projet.</li>
+                    </ul>
+                    
+                    <h3>3. Vision du Projet "KINEBONGI"</h3>
+                    <p>Le site pilote de 4 hectares sera structuré autour d'un concept de cité moderne comprenant :</p>
+                    <ul>
+                        <li><strong>Résidentiel :</strong> Villas, appartements, duplex et studios.</li>
+                        <li><strong>Services :</strong> Centre commercial, école, parcs de détente.</li>
+                        <li><strong>Sport :</strong> Piscine, Terrains de football, tennis et basketball.</li>
+                        <li><strong>Partenariats :</strong> Appui technique égyptien et financement de partenaires américains.</li>
+                    </ul>
+                    
+                    <div class="highlight">
+                        <div class="highlight-title"><i class="fas fa-trophy"></i> Avantages Clés du Site</div>
+                        <p>• Terrain plat et dégagé idéal pour l'aménagement urbain<br>
+                        • Accès futur sécurisé grâce à la Rocade Sud-Ouest<br>
+                        • Potentiel de développement rapide grâce à l'environnement en expansion<br>
+                        • Partenariats stratégiques avec les autorités locales</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Cartes et Images -->
+            <section class="report-section animate-fadeIn delay-2">
+                <h2 class="section-title"><i class="fas fa-map-marked-alt"></i> Localisation et Photos</h2>
+                
+                <div class="map-container">
+                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d125328.99587968025!2d15.155701785349746!3d-4.424495773460153!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x1c45a941a269f43b%3A0x9a20c9a31c1d5d2c!2sRocade%20Sud-Ouest%2C%20Kinshasa!5e0!3m2!1sfr!2s!4v1676921843741!5m2!1sfr!2s" allowfullscreen="" loading="lazy"></iframe>
+                </div>
+                
+                <h3 class="section-subtitle" style="margin-top: 30px;">Cartes d'accès au site</h3>
+                <div class="media-section">
+                    <div class="media-card">
+                        <a  href="images/map1.jpeg" class="glightbox" data-gallery="gallery1" data-glightbox="title: Accès via la route M' Bralima (Nitendi) - 48 min, 19.2 km">
+                            <img src="images/map1.jpeg" alt="Carte d'accès au site">
+                        </a>
+                        <div class="caption">Accès via la route M' Bralima (Nitendi) - 48 min, 19.2 km</div>
+                    </div>
+                    <div class="media-card">
+                        <a  href="images/map3.jpeg" class="glightbox" data-gallery="gallery1" data-glightbox="title: Trajet détaillé à partir de l'Auto-Stop Chez Remy - 10 min, 8.4 km">
+                            <img src="images/map3.jpeg" alt="Carte d'accès au site">
+                        </a>
+                        <div class="caption">Trajet détaillé à partir de l'Auto-Stop Chez Remy - 10 min, 8.4 km</div>
+                    </div>
+                </div>
+                <h3 class="section-subtitle" style="margin-top: 30px;">Photos du terrain</h3>
+                <div class="media-section">
+                    <div class="media-card">
+                        <a  href="images/img1.jpeg" class="glightbox" data-gallery="gallery2" data-glightbox="title: Vue aérienne du terrain de 4 hectares - Terrain plat et dégagé">
+                            <img src="images/img1.jpeg" alt="Vue générale du site">
+                        </a>
+                        <div class="caption">Vue aérienne du terrain de 4 hectares - Terrain plat et dégagé</div>
+                    </div>
+                    <div class="media-card">
+                        <a  href="images/img1.jpeg" class="glightbox" data-gallery="gallery2" data-glightbox="title: Vue détaillée du terrain - Brousse dense prête à être aménagée">
+                            <img src="images/img2.jpeg" alt="Vue du terrain">
+                        </a>
+                        <div class="caption">Vue détaillée du terrain - Brousse dense prête à être aménagée</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Procès-Verbal -->
+            <section class="report-section animate-fadeIn delay-3">
+                <h2 class="section-title"><i class="fas fa-file-signature"></i> Procès-Verbal de Négociation Foncière</h2>
+                
+                <div class="report-content">
+                    <div class="highlight">
+                        <div class="highlight-title"><i class="fas fa-handshake"></i> Accords Clés Conclu</div>
+                        <p><strong>PRIX DE L'HECTARE :</strong> Initialement proposé à 25 000 USD, le prix de cession a été arrêté, après discussions, à 14 000 USD (Quatorze mille dollars américains) l'hectare.</p>
+                        <p><strong>MONTAGE DU SITE PILOTE (4 HECTARES) :</strong></p>
+                        <ul>
+                            <li><strong>Acquisition directe :</strong> Le projet achète 2 hectares pour un montant de 28 000 USD.</li>
+                            <li><strong>Apport en Partenariat :</strong> Les chefs de terre cèdent 2 hectares supplémentaires à titre de participation au projet. En contrepartie, ils percevront des dividendes sur les bénéfices futurs de la cité.</li>
+                        </ul>
+                        <p><strong>MODALITÉS FINANCIÈRES IMMÉDIATES :</strong></p>
+                        <ul>
+                            <li>Versement d'une avance de 14 000 USD pour valider l'accord.</li>
+                            <li>Paiement de 1 000 USD pour les frais techniques de traçage et de délimitation du sol.</li>
+                        </ul>
+                        <p><strong>STRATÉGIE COMMERCIALE :</strong> La vente des unités d'habitation (Vente en l'État Futur d'Achèvement - VEFA) débutera dès le lancement de la phase de construction.</p>
+                    </div>
+                    
+                    <h3 class="section-subtitle">Participants</h3>
+                    <ul>
+                        <li>M. Christian DIKIZEYIKO (Promoteur KINEBONGI)</li>
+                        <li>M. Bijoux BOSUKU (Promoteur KINEBONGI)</li>
+                        <li>M. Pinto GOLO (Représentant des chefs de terre)</li>
+                        <li>M. CAPITA (Conseiller des chefs de terre)</li>
+                        <li>Représentants des habitants du sol</li>
+                    </ul>
+                    
+                    <h3 class="section-subtitle">Date et Lieu</h3>
+                    <p>Fait à Kinshasa, le 10 février 2026.</p>
+                </div>
+            </section>
+
+            <!-- Vidéos de la Prospection -->
+            <section class="report-section animate-fadeIn delay-4">                
+                <h2 class="section-title"><i class="fas fa-video"></i> Vidéos de la Prospection</h2>
+                
+                <div class="report-content">
+                    <p>Voici les vidéos capturées lors de la mission de prospection effectuée le 8 février 2026. Ces vidéos montrent l'accès au site, l'état actuel du terrain et les discussions avec les autorités locales.</p>
+                    
+                    <div class="media-section" style="margin-top: 20px;">
+                        <!-- Video 1 -->
+                        <div class="media-card">
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/E4qGpQEukN0?si=Os8Hyj606um1K9AR"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen></iframe>
+                            </div>
+                            <div class="caption">Approche du site via la route Bralima (Mitendi)</div>
+                        </div>
+                        
+                        <!-- Video 2 -->
+                        <div class="media-card">
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/MpFbKctTiYk" 
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen></iframe>
+                            </div>
+                            <div class="caption">Vue aérienne du terrain de 4 hectares</div>
+                        </div>
+                        
+                        <!-- Video 3 -->
+                        <div class="media-card">
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/O9SkDEXYKaE"
+                                    referrerpolicy="strict-origin-when-cross-origin" 
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen></iframe>
+                            </div>
+                            <div class="caption">États des routes d'accès au site</div>
+                        </div>
+                        
+                        <!-- Video 4 -->
+                        <div class="media-card">
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/kWt2SZGkb-M" 
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen></iframe>
+                            </div>
+                            <div class="caption">Détail du terrain (brousse dense)</div>
+                        </div>
+                        
+                        <!-- Video 5 -->
+                        <div class="media-card">
+                            <div class="video-container">
+                                <iframe src="https://www.youtube.com/embed/rmuprJQufzM"                                         allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                    allowfullscreen></iframe>
+                            </div>
+                            <div class="caption">Rencontre avec les chefs de terre</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conclusion -->
+            <section class="report-section animate-fadeIn delay-5">
+                <h2 class="section-title"><i class="fas fa-check-circle"></i> Conclusion et Prochaines Étapes</h2>
+                
+                <div class="report-content">
+                    <p>La mission de prospection foncière a permis de valider la faisabilité du projet KINEBONGI sur le site choisi de 4 hectares à la Rocade Sud-Ouest. Les négociations avec les autorités coutumières ont abouti à un accord favorable avec un prix de 14 000 USD par hectare.</p>
+                    
+                    <div class="highlight">
+                        <div class="highlight-title"><i class="fas fa-bullseye"></i> Prochaines Étapes</div>
+                        <ul>
+                            <li>Signature formelle du PV de négociation</li>
+                            <li>Versement de l'avance de 14 000 USD et des 1 000 USD de frais techniques</li>
+                            <li>Bornage, arpentage et sécurisation physique du site</li>
+                            <li>Lancement d'un concours pour recruter les meilleurs stagiaires (Ingénieurs BTP, Architectes, Designers)</li>
+                            <li>Études de sol et levés topographiques détaillés</li>
+                            <li>Conception des plans architecturaux et modélisation 3D</li>
+                        </ul>
+                    </div>
+                    
+                    <div class="key-fact">
+                        <div class="key-fact-title"><i class="fas fa-exclamation-circle"></i> Recommandations</div>
+                        <p>• Commencer immédiatement le bornage et la sécurisation physique du site<br>
+                        • Préparer les documents techniques pour les partenaires égyptiens<br>
+                        • Lancer le recrutement de l'équipe technique pour la phase de conception<br>
+                        • Préparer la présentation des maquettes pour les partenaires financiers américains</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CTA Section -->
+            <section class="cta-section">
+                <div class="container">
+                    <h2 class="cta-title">Prêt à construire l'avenir de Kinshasa ?</h2>
+                    <p class="cta-subtitle">
+                        Rejoignez-nous dans cette aventure exceptionnelle pour créer la première cité moderne et inclusive de la Rocade Sud-Ouest.
+                    </p>
+                    <a href="files/rapport_fevrier_2026.PDF" class="btn" download>
+                        <i class="fas fa-download"></i> Télécharger le Rapport Complet
+                    </a>
+                    <a href="#" class="btn btn-outline">
+                        <i class="fas fa-envelope"></i> Nous Contacter                    </a>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-logo">KINE <span>BONGI</span></div>
+                <p>Promoteurs : M. Christian DIKIZEYIKO & M. Bijoux BOSUKU</p>
+                <p class="copyright">
+                    &copy; 2026 Projet KINEBONGI - Tous droits réservés
+                </p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/gh/mcstudios/glightbox/dist/js/glightbox.min.js"></script>
+    <script type="text/javascript">
+        const lightbox = GLightbox({
+            touchNavigation: true,
+            loop: true
+        });
+    </script>
+
+    <script>
+        // Animation on scroll
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate-fadeIn');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.report-section').forEach(section => {
+            observer.observe(section);
+        });
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });        });
+    </script>
+</body>
+</html>
